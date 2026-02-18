@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramzan Relief Package 2026</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+}
+.banner{
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1587614382346-4ec70e388b28');
+    background-size:cover;
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+}
+.banner h1{font-size:40px;margin:10px 0;}
+.btn{
+    background:#00a859;
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.section{padding:50px 20px;text-align:center;}
+.features{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;}
+.card{
+    background:white;
+    padding:20px;
+    width:250px;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+.shareBox{background:#fff3cd;padding:40px;}
+input{
+    padding:10px;
+    width:250px;
+    margin:5px;
+}
+.footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Banner -->
+<div class="banner">
+    <h1>Ramzan Relief Package 2026</h1>
+    <p>Ghareeb families ke liye Free Rashan Program</p>
+    <button class="btn" onclick="scrollToShare()">Apply Now</button>
+</div>
+
+<!-- Welcome -->
+<div class="section">
+    <h2>Welcome</h2>
+    <p>Ramzan Package hasil karne ke liye neeche diye gaye steps follow karein.</p>
+</div>
+
+<!-- Features -->
+<div class="section">
+    <h2>Package Features</h2>
+    <div class="features">
+        <div class="card"><h3>Free Rashan</h3><p>Atta, Rice, Oil, Sugar, Daal</p></div>
+        <div class="card"><h3>Easy Apply</h3><p>Simple form system</p></div>
+        <div class="card"><h3>Fast Approval</h3><p>Quick verification</p></div>
+        <div class="card"><h3>Zakat Help</h3><p>Direct mustahiq tak madad</p></div>
+    </div>
+</div>
+
+<!-- Viral Share Section -->
+<div id="share" class="section shareBox">
+    <h2>Important Notice</h2>
+    <p>Package unlock karne ke liye link <b>15 Friends + 5 WhatsApp Groups</b> me share karein</p>
+
+    <h3 id="counter">Progress: 0 / 20</h3>
+
+    <button class="btn" onclick="shareWhatsApp()">Share on WhatsApp</button>
+    <br><br>
+
+    <button id="unlockBtn" class="btn" style="display:none;background:#28a745;" onclick="showForm()">
+        Apply Form Unlock
+    </button>
+</div>
+
+<!-- Apply Form -->
+<div id="formSection" class="section" style="display:none;">
+    <h2>Ramzan Package Apply Form</h2>
+
+    <input type="text" placeholder="Full Name"><br>
+    <input type="text" placeholder="Mobile Number"><br>
+    <input type="text" placeholder="City"><br>
+    <input type="text" placeholder="Address"><br><br>
+
+    <button class="btn" onclick="submitForm()">Submit Application</button>
+
+    <h3 id="successMsg" style="display:none;color:green;">
+        ✅ Application Submitted Successfully
+    </h3>
+</div>
+
+<div class="footer">
+    © 2026 Ramzan Relief Program
+</div>
+
+<script>
+// Load saved counter
+let count = localStorage.getItem("shareCount") || 0;
+count = parseInt(count);
+updateCounter();
+
+function shareWhatsApp(){
+    let link = window.location.href;
+    let msg = "Ramzan Relief Package hasil karne ke liye yahan apply karein: " + link;
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+
+    if(count < 20){
+        count++;
+        localStorage.setItem("shareCount", count);
+        updateCounter();
+    }
+}
+
+function updateCounter(){
+    document.getElementById("counter").innerText = "Progress: " + count + " / 20";
+    if(count >= 20){
+        document.getElementById("unlockBtn").style.display = "inline-block";
+    }
+}
+
+function showForm(){
+    document.getElementById("formSection").style.display = "block";
+    window.scrollTo(0,document.body.scrollHeight);
+}
+
+function submitForm(){
+    document.getElementById("successMsg").style.display = "block";
+}
+
+function scrollToShare(){
+    document.getElementById("share").scrollIntoView({behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
